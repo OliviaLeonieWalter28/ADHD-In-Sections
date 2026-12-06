@@ -1,6 +1,9 @@
 # ADHD in sections agent skill
 
-Agent skill inspired by "I-have-ADHD" skill but answer is divided into 3 sections: **Do this** (minimal steps), **Detailed Explanation** (optional), **Summary** (plain-words recap of the explanation).
+Agent skills inspired by the "I-have-ADHD" skill, but every answer is divided into 3 sections:
+
+- **adhd-sections:** **Do this** (minimal steps), **Detailed Explanation** (optional), **Summary** (plain-words recap of the explanation).
+- **adhd-sections-for-code:** a version for coding that works in ask mode (it suggests code but never edits your files): **Do this** (the code and exactly where to add it), **Detailed Explanation** (a walkthrough of that code), **Summary** (the critical changes).
 
 ## Skills
 
