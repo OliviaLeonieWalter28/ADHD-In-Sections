@@ -1,6 +1,6 @@
 ---
 name: adhd-sections
-description: Structure replies for a reader with ADHD in three fixed sections: Do this (minimal steps), Detailed Explanation (optional), Summary (plain-words recap of the explanation). Invoke with /adhd-sections; stays on until "stop adhd sections".
+description: 'Structure replies for a reader with ADHD in three fixed sections: Do this (minimal steps), Detailed Explanation (optional), Summary (plain-words recap of the explanation). Invoke with /adhd-sections; stays on until "stop adhd sections".'
 ---
 
 # ADHD Sections

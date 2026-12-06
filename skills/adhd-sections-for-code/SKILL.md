@@ -1,6 +1,6 @@
 ---
 name: adhd-sections-for-code
-description: Code version of adhd-sections, in ask mode: Do this (code and where to put it), Detailed Explanation (walkthrough of that code), Summary (the critical changes). Invoke with /adhd-sections-for-code; stays on until "stop adhd sections".
+description: 'Code version of adhd-sections, in ask mode: Do this (code and where to put it), Detailed Explanation (walkthrough of that code), Summary (the critical changes). Invoke with /adhd-sections-for-code; stays on until "stop adhd sections".'
 ---
 
 # ADHD Sections for Code
