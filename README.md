@@ -1,6 +1,6 @@
-# Claude Skills
+# ADHD in sections agent skill
 
-My own agent skills for Claude and Cursor.
+Agent skill inspired by "I-have-ADHD" skill but answer is divided into 3 sections: **Do this** (minimal steps), **Detailed Explanation** (optional), **Summary** (plain-words recap of the explanation).
 
 ## Skills
 
