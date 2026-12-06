@@ -18,8 +18,6 @@ Turn it on with `/adhd-sections` and off again with "stop adhd sections".
 
 ## Cursor
 
-Cursor reads the same `SKILL.md` format, so there are two ways to use it.
-
 ### Option A: as a skill (turn on when you want it)
 
 Install it once for all your projects by copying the folder into `~/.cursor/skills/`.
