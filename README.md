@@ -4,6 +4,7 @@ Agent skills inspired by the "I-have-ADHD" skill, but every answer is divided in
 
 - **adhd-sections:** **Do this** (minimal steps), **Detailed Explanation** (optional), **Summary** (plain-words recap of the explanation).
 - **adhd-sections-for-code:** a version for coding that works in ask mode (it suggests code but never edits your files): **Do this** (the code and exactly where to add it), **Detailed Explanation** (a walkthrough of that code), **Summary** (the critical changes).
+- **adhd-sections-explain:** for questions where you just want something explained, with nothing to do: **Simple text** (the answer in the simplest, most human words), **Detailed text** (optional, for going deeper), **Summary** (a quick-check recap).
 
 ## Skills
 
@@ -11,6 +12,7 @@ Agent skills inspired by the "I-have-ADHD" skill, but every answer is divided in
 |---|---|
 | [adhd-sections](skills/adhd-sections/SKILL.md) | Structures replies for a reader with ADHD in three fixed sections: **Do this** (minimal steps), **Detailed Explanation** (optional), **Summary** (plain-words recap of the explanation). |
 | [adhd-sections-for-code](skills/adhd-sections-for-code/SKILL.md) | Code version, in ask mode (suggests code, never edits your files): **Do this** (the code and exactly where to add it), **Detailed Explanation** (walkthrough of that code), **Summary** (the critical changes). |
+| [adhd-sections-explain](skills/adhd-sections-explain/SKILL.md) | Explanation version, for questions with nothing to do: **Simple text** (plain, human answer), **Detailed text** (optional deeper explanation), **Summary** (quick-check recap). |
 
 ## Claude
 
@@ -18,7 +20,7 @@ Agent skills inspired by the "I-have-ADHD" skill, but every answer is divided in
 
 **Claude Code:** copy the skill folder into `~/.claude/skills/` (for all projects) or `.claude/skills/` in a project.
 
-Turn it on with `/adhd-sections` (or `/adhd-sections-for-code`) and off again with "stop adhd sections".
+Turn it on with `/adhd-sections` (or `/adhd-sections-for-code`, `/adhd-sections-explain`) and off again with "stop adhd sections".
 
 ## Cursor
 
@@ -42,9 +44,9 @@ New-Item -ItemType Directory -Force "$HOME\.cursor\skills" | Out-Null
 Copy-Item -Recurse "$env:TEMP\adhd-in-sections\skills\adhd-sections" "$HOME\.cursor\skills\"
 ```
 
-For the code version, do the same with `skills/adhd-sections-for-code`.
+For the other versions, do the same with `skills/adhd-sections-for-code` and `skills/adhd-sections-explain`.
 
-Restart Cursor, then type `/adhd-sections` or `/adhd-sections-for-code` in Agent chat. The code version works best in Cursor's **Ask** mode, which can't edit files either.
+Restart Cursor, then type `/adhd-sections`, `/adhd-sections-for-code` or `/adhd-sections-explain` in Agent chat. The code version works best in Cursor's **Ask** mode, which can't edit files either.
 
 For one project only, put the folder in that project's `.cursor/skills/` instead.
 
