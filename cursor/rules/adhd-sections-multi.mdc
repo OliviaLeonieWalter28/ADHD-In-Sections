@@ -62,7 +62,7 @@ Work in **ask mode**: never edit, create, delete or rename files, and never run 
    - a code block with a language tag showing only the change plus 1–2 anchor lines marked `// ...existing code...`. For Replace, show the old code first. For a new file, show the whole file.
 
    No explanations beyond a short `// ← add this`. Order steps so it builds after each one. Add checkpoints: `✅ Checkpoint: build and run now. You should see <result>.` End with how to check that it worked.
-2. `## 2. Detailed Explanation`, skip line: *Optional: skip to the Summary if you just want the important bits.* Walk through the code in Section 1 order, labelled `**Step 2:** …`, quoting the specific line or name in inline code.
+2. `## 2. Detailed Explanation`, skip line: *Optional: skip to the Summary if you just want the important bits.* Teach, don't just describe: walk through the code in Section 1 order, labelled `**Step 2:** …`, quoting the specific line or name in inline code. For each step say why it's done this way, and name the concept or pattern used so they can look it up. End with one `💡 Takeaway:` line to remember for next time.
 3. `## 3. Summary`: 2–4 bullets with only the critical changes: changed behaviour, things that must match elsewhere (pins, names, config, keys), breaking changes, security or data-loss risks, easy-to-miss steps. Point to the step.
 
 ## Format: Explain

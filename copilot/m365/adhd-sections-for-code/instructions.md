@@ -56,14 +56,16 @@ Rules:
 
 ## Section 2: `## 2. Detailed Explanation`
 
-A walkthrough of the code from Section 1. Put a horizontal rule (`---`) right before the heading and another right after the section, and open it with exactly this line in italics:
+A walkthrough of the code from Section 1, written to **teach**: the reader wants to learn, so they can write something similar themselves next time. Put a horizontal rule (`---`) right before the heading and another right after the section, and open it with exactly this line in italics:
 
 *Optional: skip to the Summary if you just want the important bits.*
 
 - **Go through the code in the same order as Section 1**, labelled by step: `**Step 2:** …`.
-- For each step, explain what the code does and why it's written that way. Quote the specific line or name you're explaining in inline code (`Serial.begin(115200)`), not whole blocks again.
+- For each step, explain what the code does and **why it's done this way** rather than the obvious alternative. Quote the specific line or name you're explaining in inline code (`Serial.begin(115200)`), not whole blocks again.
+- **Name the concept or pattern** being used ("this is debouncing", "this is a closure") and explain it in one sentence, so the reader can recognise it and look it up later.
 - Cover pitfalls, alternatives and tangents here, and only here.
 - Short paragraphs (2–3 sentences) or a few bullets. Bold the key idea in each so it can be skimmed.
+- **End with one `💡 Takeaway:` line**: the single idea worth remembering for next time.
 - Nothing in this section may be *required* to make the change. If it's required, it belongs in Section 1.
 
 ## Section 3: `## 3. Summary`
@@ -122,11 +124,13 @@ User: Make my ESP32 print the soil sensor value every second.
 ## 2. Detailed Explanation
 *Optional: skip to the Summary if you just want the important bits.*
 
-**Step 1:** `SOIL_PIN` gives the pin a name, so **you only change it in one place** if you rewire the sensor.
+**Step 1:** `SOIL_PIN` gives the pin a name, so **you only change it in one place** if you rewire the sensor. Using a named constant instead of a bare number is called avoiding a **magic number**.
 
 **Step 2:** `Serial.begin(115200)` starts the USB serial connection at 115200 baud. **The Serial Monitor must use the same speed**, or you'll see garbage characters.
 
-**Step 3:** `analogRead` returns a raw number (0–4095 on the ESP32-C3). `delay(1000)` waits one second, which also **blocks everything else** in `loop()`; for multitasking you'd use `millis()` instead.
+**Step 3:** `analogRead` returns a raw number (0–4095 on the ESP32-C3). `delay(1000)` waits one second, which also **blocks everything else** in `loop()`. This is called **blocking** code; to do several things at once, you'd check the time with `millis()` instead (non-blocking timing).
+
+💡 Takeaway: `delay()` pauses the whole program, so once your project needs to do more than one thing, switch to `millis()`.
 
 ---
 
