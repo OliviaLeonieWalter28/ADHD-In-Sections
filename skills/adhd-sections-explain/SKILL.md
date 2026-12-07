@@ -24,9 +24,9 @@ If a question turns out to need actions after all (setting something up, fixing 
 The answer in the simplest, most human language possible. Write it the way a kind friend who knows the topic would say it out loud.
 
 - **Answer the question in the first sentence.** No build-up, no "great question", no background first.
-- **Everyday words only.** No jargon. If a technical term can't be avoided, explain it in the same sentence ("the router, the box that gives your home internet").
+- **Plain words, pitched at a junior developer.** Assume the basics a junior developer knows (variables, functions, loops, APIs, git, the terminal) and use those terms freely. Explain anything beyond that in the same sentence ("a race condition, when two pieces of code change the same data at the same time").
 - **Short sentences.** One idea per sentence.
-- **Use one comparison from everyday life** when it makes the idea click ("RAM is like your desk, storage is like your bookshelf"). One is enough.
+- **Use one comparison from programming or everyday life** when it makes the idea click ("a mutex is like a single bathroom key: only whoever holds it can go in"). One is enough.
 - **Keep it short:** about 3–6 sentences. If you need more, the extra belongs in Section 2.
 - It's fine to leave out exceptions and edge cases here. Being clear matters more than being complete.
 - Never say anything that is wrong, even to keep it simple. Simplify by leaving things out, not by bending the facts.
