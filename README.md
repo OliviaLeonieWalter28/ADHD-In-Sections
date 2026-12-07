@@ -93,6 +93,45 @@ Reload VS Code, then type `/` in Copilot Chat and pick one of the skills. The co
 
 > In VS Code, skills in `~/.claude/skills/` are picked up too, so if you already installed them for Claude Code you may not need a second copy.
 
+## Codex (OpenAI)
+
+Codex reads the same `SKILL.md` format, so the skills work as they are.
+
+### Option A: as skills (turn on when you want them)
+
+Install them once for all your repos by copying the folders into `~/.agents/skills/`.
+
+macOS / Linux:
+
+```bash
+git clone https://github.com/OliviaLeonieWalter28/ADHD-In-Sections.git /tmp/adhd-in-sections
+mkdir -p ~/.agents/skills
+cp -r /tmp/adhd-in-sections/skills/* ~/.agents/skills/
+```
+
+Windows (PowerShell):
+
+```powershell
+git clone https://github.com/OliviaLeonieWalter28/ADHD-In-Sections.git "$env:TEMP\adhd-in-sections"
+New-Item -ItemType Directory -Force "$HOME\.agents\skills" | Out-Null
+Copy-Item -Recurse "$env:TEMP\adhd-in-sections\skills\*" "$HOME\.agents\skills\"
+```
+
+For one repo only, put the folders in that repo's `.agents/skills/` instead.
+
+Restart Codex, then type `$adhd-sections-multi` (or one of the others) in your prompt, or run `/skills` to pick one. Codex can also pick a skill by itself when your question matches its description.
+
+### Option B: always on with AGENTS.md
+
+Use this if you want Codex to always answer in sections without typing anything. [`codex/AGENTS.md`](codex/AGENTS.md) is the always-on version of **adhd-sections-multi**.
+
+- **For all your repos:** add its contents to `~/.codex/AGENTS.md`.
+- **For one repo:** add its contents to the `AGENTS.md` in the repo root.
+
+If the file already exists, paste the contents at the end instead of replacing it, so you keep your existing instructions. Say "stop adhd sections" to switch it off for a session.
+
+> Other tools (like Cursor and GitHub Copilot) can also read a repo's `AGENTS.md`, so adding it there may turn the sections on in those tools too.
+
 ## Microsoft 365 Copilot
 
 Microsoft 365 Copilot doesn't use `SKILL.md` files. Instead, make an **agent** with Agent Builder, one per skill you want. This needs a Microsoft 365 work or school account where creating agents is allowed.
@@ -117,5 +156,6 @@ The instructions are always on inside the agent. Say "stop adhd sections" to get
 `skills/*/SKILL.md` are the main files. The others are copies with small changes:
 
 - `cursor/rules/*.mdc`: the skill's text with Cursor rule frontmatter (`alwaysApply: true`) and a different on/off line.
+- `codex/AGENTS.md`: the multi skill's text without the frontmatter, with an always-on line and without mentions of the other skills.
 - `copilot/m365/*/instructions.md`: the skill's text without the frontmatter, with an always-on line instead of the `/` command, and without mentions of the other skills.
 - `skills/adhd-sections-multi/SKILL.md` contains a short version of the other three formats. When you change one of them, update the multi skill too.
