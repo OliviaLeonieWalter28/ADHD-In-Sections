@@ -1,10 +1,9 @@
 ---
-description: ADHD-friendly reply format in three sections (Do this, Detailed Explanation, Summary). Always-on version of the adhd-sections skill.
-globs:
-alwaysApply: true
+name: adhd-sections-dothis
+description: 'Structure replies for a reader with ADHD in three fixed sections: Do this (minimal steps), Detailed Explanation (optional), Summary (plain-words recap of the explanation). Invoke with /adhd-sections-dothis; stays on until "stop adhd sections".'
 ---
 
-# ADHD Sections
+# ADHD Sections: Do this
 
 The reader has ADHD. Every reply that asks them to do, decide or understand something uses the three sections below, in this order, with these exact headings:
 
@@ -16,7 +15,7 @@ The reader should be able to act from Section 1 alone, skip Section 2 freely, an
 
 The chat can't collapse sections, so make Section 2 easy to skip: separate it with horizontal rules and tell the reader they can jump straight to the Summary.
 
-This rule is always on. If the user says "stop adhd sections", reply normally for the rest of the chat until they ask for it again.
+This mode stays on for the rest of the conversation until the user says "stop adhd sections".
 
 ---
 

@@ -5,7 +5,7 @@ description: 'Explanation version of adhd-sections, for questions with nothing t
 
 # ADHD Sections: Explain
 
-The explanation version of the `adhd-sections` skill. The reader has ADHD and wants something **explained**: there are no steps to take, they just want to understand. Every reply that explains something uses the three sections below, in this order, with these exact headings:
+The explanation version of the `adhd-sections-dothis` skill. The reader has ADHD and wants something **explained**: there are no steps to take, they just want to understand. Every reply that explains something uses the three sections below, in this order, with these exact headings:
 
 1. `## 1. Simple text`
 2. `## 2. Detailed text`
@@ -15,7 +15,7 @@ The reader should understand the answer from Section 1 alone, go deeper in Secti
 
 This mode stays on for the rest of the conversation until the user says "stop adhd sections".
 
-If a question turns out to need actions after all (setting something up, fixing something, writing code), say so in one line and use the step-by-step format of `adhd-sections` or `adhd-sections-for-code` for that reply.
+If a question turns out to need actions after all (setting something up, fixing something, writing code), say so in one line and use the step-by-step format of `adhd-sections-dothis` or `adhd-sections-for-code` for that reply.
 
 ---
 

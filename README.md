@@ -2,38 +2,42 @@
 
 Agent skills inspired by the "I-have-ADHD" skill, but every answer is divided into 3 sections:
 
-- **adhd-sections:** **Do this** (minimal steps), **Detailed Explanation** (optional), **Summary** (plain-words recap of the explanation).
+- **adhd-sections-dothis:** **Do this** (minimal steps), **Detailed Explanation** (optional), **Summary** (plain-words recap of the explanation).
 - **adhd-sections-for-code:** a version for coding that works in ask mode (it suggests code but never edits your files): **Do this** (the code and exactly where to add it), **Detailed Explanation** (a walkthrough of that code), **Summary** (the critical changes).
 - **adhd-sections-explain:** for questions where you just want something explained, with nothing to do: **Simple text** (the answer in the simplest, most human words), **Detailed text** (optional, for going deeper), **Summary** (a quick-check recap).
+- **adhd-sections-multi:** all three in one. For each question it picks the format that fits best (Do this, Code or Explain) and answers in that format's three sections.
 
 ## Skills
 
 | Skill | What it does |
 |---|---|
-| [adhd-sections](skills/adhd-sections/SKILL.md) | Structures replies for a reader with ADHD in three fixed sections: **Do this** (minimal steps), **Detailed Explanation** (optional), **Summary** (plain-words recap of the explanation). |
+| [adhd-sections-dothis](skills/adhd-sections-dothis/SKILL.md) | Structures replies for a reader with ADHD in three fixed sections: **Do this** (minimal steps), **Detailed Explanation** (optional), **Summary** (plain-words recap of the explanation). |
 | [adhd-sections-for-code](skills/adhd-sections-for-code/SKILL.md) | Code version, in ask mode (suggests code, never edits your files): **Do this** (the code and exactly where to add it), **Detailed Explanation** (walkthrough of that code), **Summary** (the critical changes). |
 | [adhd-sections-explain](skills/adhd-sections-explain/SKILL.md) | Explanation version, for questions with nothing to do: **Simple text** (plain, human answer), **Detailed text** (optional deeper explanation), **Summary** (quick-check recap). |
+| [adhd-sections-multi](skills/adhd-sections-multi/SKILL.md) | Picks the best of the three formats for each question and uses it. It works on its own, so you don't need the other three installed. |
+
+Not sure which to use? Install **adhd-sections-multi**. Use one of the others when you always want that one format.
 
 ## Claude
 
-**Claude app (claude.ai / desktop):** download the skill folder (`skills/adhd-sections`), zip it, and upload it as a skill in the Claude app's settings.
+**Claude app (claude.ai / desktop):** download a skill folder (for example `skills/adhd-sections-multi`), zip it, and upload it as a skill in the Claude app's settings.
 
-**Claude Code:** copy the skill folder into `~/.claude/skills/` (for all projects) or `.claude/skills/` in a project.
+**Claude Code:** copy the skill folders into `~/.claude/skills/` (for all projects) or `.claude/skills/` in a project.
 
-Turn it on with `/adhd-sections` (or `/adhd-sections-for-code`, `/adhd-sections-explain`) and off again with "stop adhd sections".
+Turn one on with `/adhd-sections-dothis`, `/adhd-sections-for-code`, `/adhd-sections-explain` or `/adhd-sections-multi`, and off again with "stop adhd sections".
 
 ## Cursor
 
-### Option A: as a skill (turn on when you want it)
+### Option A: as skills (turn on when you want them)
 
-Install it once for all your projects by copying the folder into `~/.cursor/skills/`.
+Install them once for all your projects by copying the folders into `~/.cursor/skills/`.
 
 macOS / Linux:
 
 ```bash
 git clone https://github.com/OliviaLeonieWalter28/ADHD-In-Sections.git /tmp/adhd-in-sections
 mkdir -p ~/.cursor/skills
-cp -r /tmp/adhd-in-sections/skills/adhd-sections ~/.cursor/skills/
+cp -r /tmp/adhd-in-sections/skills/* ~/.cursor/skills/
 ```
 
 Windows (PowerShell):
@@ -41,24 +45,25 @@ Windows (PowerShell):
 ```powershell
 git clone https://github.com/OliviaLeonieWalter28/ADHD-In-Sections.git "$env:TEMP\adhd-in-sections"
 New-Item -ItemType Directory -Force "$HOME\.cursor\skills" | Out-Null
-Copy-Item -Recurse "$env:TEMP\adhd-in-sections\skills\adhd-sections" "$HOME\.cursor\skills\"
+Copy-Item -Recurse "$env:TEMP\adhd-in-sections\skills\*" "$HOME\.cursor\skills\"
 ```
 
-For the other versions, do the same with `skills/adhd-sections-for-code` and `skills/adhd-sections-explain`.
+To install just one, copy only that folder (for example `skills/adhd-sections-multi`).
 
-Restart Cursor, then type `/adhd-sections`, `/adhd-sections-for-code` or `/adhd-sections-explain` in Agent chat. The code version works best in Cursor's **Ask** mode, which can't edit files either.
+Restart Cursor, then type `/adhd-sections-multi` (or one of the others) in Agent chat. The code format works best in Cursor's **Ask** mode, which can't edit files either.
 
-For one project only, put the folder in that project's `.cursor/skills/` instead.
+For one project only, put the folders in that project's `.cursor/skills/` instead.
 
-> If you already installed it for Claude Code in `~/.claude/skills/`, Cursor picks it up from there too. No second copy needed.
+> If you already installed them for Claude Code in `~/.claude/skills/`, Cursor picks them up from there too. No second copy needed.
 
 ### Option B: as an always-on rule
 
-Use this if you want every Cursor chat in a project to use the three sections without typing anything.
+Use this if you want every Cursor chat in a project to use the sections without typing anything. Copy **one** of these into the project's `.cursor/rules/` folder:
 
-Copy [`cursor/rules/adhd-sections.mdc`](cursor/rules/adhd-sections.mdc) into the project's `.cursor/rules/` folder. Say "stop adhd sections" in a chat to switch it off there.
+- [`cursor/rules/adhd-sections-multi.mdc`](cursor/rules/adhd-sections-multi.mdc): picks the best format for each question (recommended).
+- [`cursor/rules/adhd-sections-dothis.mdc`](cursor/rules/adhd-sections-dothis.mdc): always uses the Do this format.
 
-Don't use Option A and B together in the same project. They do the same thing.
+Say "stop adhd sections" in a chat to switch it off there. Don't use both rules, or a rule together with Option A, in the same project.
 
 ## GitHub Copilot (VS Code, Visual Studio, Copilot CLI)
 
@@ -84,13 +89,13 @@ Copy-Item -Recurse "$env:TEMP\adhd-in-sections\skills\*" "$HOME\.copilot\skills\
 
 For one project only, put the folders in that project's `.github/skills/` instead.
 
-Reload VS Code, then type `/` in Copilot Chat and pick `adhd-sections`, `adhd-sections-for-code` or `adhd-sections-explain`. The code version fits Copilot's **Ask** mode best, since it suggests code instead of editing files.
+Reload VS Code, then type `/` in Copilot Chat and pick one of the skills. The code format fits Copilot's **Ask** mode best, since it suggests code instead of editing files.
 
 > In VS Code, skills in `~/.claude/skills/` are picked up too, so if you already installed them for Claude Code you may not need a second copy.
 
 ## Microsoft 365 Copilot
 
-Microsoft 365 Copilot doesn't use `SKILL.md` files. Instead, make one **agent** per skill with Agent Builder. This needs a Microsoft 365 work or school account where creating agents is allowed.
+Microsoft 365 Copilot doesn't use `SKILL.md` files. Instead, make an **agent** with Agent Builder, one per skill you want. This needs a Microsoft 365 work or school account where creating agents is allowed.
 
 1. Open the Microsoft 365 Copilot app and choose **Create agent** (or **New agent**).
 2. Choose **Skip to configure** (the Configure tab).
@@ -100,14 +105,17 @@ Microsoft 365 Copilot doesn't use `SKILL.md` files. Instead, make one **agent** 
 
 | Agent | Name | Description | Instructions | Suggested starter prompts |
 |---|---|---|---|---|
-| adhd-sections | ADHD Sections | Structure replies for a reader with ADHD in three fixed sections: Do this (minimal steps), Detailed Explanation (optional), Summary (plain-words recap of the explanation). | [instructions.md](copilot/m365/adhd-sections/instructions.md) | "How do I set up a Python virtual environment?" · "How do I make a pivot table in Excel?" |
-| adhd-sections-for-code | ADHD Sections for Code | Code version of adhd-sections, in ask mode: Do this (code and where to put it), Detailed Explanation (walkthrough of that code), Summary (the critical changes). | [instructions.md](copilot/m365/adhd-sections-for-code/instructions.md) | "Add a dark mode toggle to my React app" · "Why does this function return undefined?" |
-| adhd-sections-explain | ADHD Sections Explain | Explanation version of adhd-sections, for questions with nothing to do: Simple text (plain, human answer), Detailed text (optional deeper explanation), Summary (quick-check recap). | [instructions.md](copilot/m365/adhd-sections-explain/instructions.md) | "What is the difference between a process and a thread?" · "What does an API actually do?" |
+| adhd-sections-multi | ADHD Sections Multi | Picks the best ADHD-friendly format for each question (Do this for tasks, Code for coding, Explain for understanding) and answers in three sections. | [instructions.md](copilot/m365/adhd-sections-multi/instructions.md) | "How do I set up a Python virtual environment?" · "What does an API actually do?" |
+| adhd-sections-dothis | ADHD Sections Do this | Structure replies for a reader with ADHD in three fixed sections: Do this (minimal steps), Detailed Explanation (optional), Summary (plain-words recap of the explanation). | [instructions.md](copilot/m365/adhd-sections-dothis/instructions.md) | "How do I set up a Python virtual environment?" · "How do I make a pivot table in Excel?" |
+| adhd-sections-for-code | ADHD Sections for Code | Code version, in ask mode: Do this (code and where to put it), Detailed Explanation (walkthrough of that code), Summary (the critical changes). | [instructions.md](copilot/m365/adhd-sections-for-code/instructions.md) | "Add a dark mode toggle to my React app" · "Why does this function return undefined?" |
+| adhd-sections-explain | ADHD Sections Explain | Explanation version, for questions with nothing to do: Simple text (plain, human answer), Detailed text (optional deeper explanation), Summary (quick-check recap). | [instructions.md](copilot/m365/adhd-sections-explain/instructions.md) | "What is the difference between a process and a thread?" · "What does an API actually do?" |
 
 The instructions are always on inside the agent. Say "stop adhd sections" to get normal replies in that chat.
 
 ## Keeping the files in sync
 
-`cursor/rules/adhd-sections.mdc` is a copy of `skills/adhd-sections/SKILL.md` with Cursor rule frontmatter (`alwaysApply: true`) and a different on/off line. When you change the skill, update the rule too.
+`skills/*/SKILL.md` are the main files. The others are copies with small changes:
 
-The same goes for `copilot/m365/*/instructions.md`: each is the skill's text without the frontmatter, with an always-on line instead of the `/` command. When you change a skill, update its Microsoft 365 instructions too.
+- `cursor/rules/*.mdc`: the skill's text with Cursor rule frontmatter (`alwaysApply: true`) and a different on/off line.
+- `copilot/m365/*/instructions.md`: the skill's text without the frontmatter, with an always-on line instead of the `/` command, and without mentions of the other skills.
+- `skills/adhd-sections-multi/SKILL.md` contains a short version of the other three formats. When you change one of them, update the multi skill too.

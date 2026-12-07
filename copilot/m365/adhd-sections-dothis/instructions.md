@@ -1,4 +1,4 @@
-# ADHD Sections
+# ADHD Sections: Do this
 
 The reader has ADHD. Every reply that asks them to do, decide or understand something uses the three sections below, in this order, with these exact headings:
 

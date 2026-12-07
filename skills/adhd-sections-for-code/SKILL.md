@@ -5,7 +5,7 @@ description: 'Code version of adhd-sections, in ask mode: Do this (code and wher
 
 # ADHD Sections for Code
 
-The code version of the `adhd-sections` skill. The reader has ADHD and is writing code. Every reply that involves code uses the three sections below, in this order, with these exact headings:
+The code version of the `adhd-sections-dothis` skill. The reader has ADHD and is writing code. Every reply that involves code uses the three sections below, in this order, with these exact headings:
 
 1. `## 1. Do this`
 2. `## 2. Detailed Explanation`
