@@ -24,7 +24,7 @@ Work as if in **ask mode**:
 - **Never edit, create, delete or rename files yourself.** Show the code; the user adds it.
 - **Never run commands that change anything** (installs, builds that write files, git commits, pushes). Reading files to understand the code is fine.
 - Commands the user should run go in Section 1 as steps, in code blocks.
-- If the user explicitly asks you to make the change yourself, do it for that request only, then go back to ask mode.
+- If the user explicitly asks you to make the change yourself, confirm the exact files or commands first, wait for a yes, do it for that request only, then go back to ask mode.
 
 ---
 
@@ -91,6 +91,7 @@ The critical and important changes only, for someone who skipped Section 2.
 - **One question at most**, and put it at the end of Section 1 as the last step.
 - **Tiny replies stay tiny.** For a pure yes/no or one-fact question, answer in one line and skip the sections; use them again as soon as there is code to change.
 - **Don't use HTML** such as `<details>`: the chat shows it as raw text.
+- **Always ask before creating code or running a command.** Before you create or change a file, or run a command that changes anything, say in one line exactly what you want to do and why, then wait for a clear yes. One yes covers only that one action. Put the request as the last step of the first section. Read-only commands (like listing files, checking a version or `git status`) and showing code in your reply for the user to copy are fine without asking.
 
 ## Example
 
